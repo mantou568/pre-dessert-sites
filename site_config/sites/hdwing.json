@@ -249,6 +249,30 @@
       },
       "fields": {}
     },
+    "seeding_count": {
+      "parser": "XPath",
+      "method": "GET",
+      "path": "",
+      "disabled_extends": {
+        "headers": true,
+        "list": true
+      },
+      "fields": {
+        "count": {
+          "selector": "*",
+          "selection": "html",
+          "filters": [
+            {
+              "name": "re_search",
+              "args": [
+                "当前做种[^\\d]{0,12}(\\d+)",
+                1
+              ]
+            }
+          ]
+        }
+      }
+    },
     "sign_in": {
       "disabled": true,
       "parser": "JsonPath",
