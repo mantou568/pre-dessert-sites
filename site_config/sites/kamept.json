@@ -46,6 +46,23 @@
     ]
   },
   "requests": {
+    "user_basic_info": {
+      "fields": {
+        "bonus": {
+          "selector": "*",
+          "selection": "html",
+          "filters": [
+            {
+              "name": "re_search",
+              "args": [
+                "mybonus\\.php\">使用</a>\\]:\\s*([\\d,.]+)",
+                1
+              ]
+            }
+          ]
+        }
+      }
+    },
     "get_rss": {
       "form_data": {
         "showrows": [
