@@ -288,64 +288,13 @@
       "disabled": true
     },
     "messages": {
-      "parser": "JsonPath",
-      "method": "GET",
-      "path": "/api/v1/notifications?limit=50&offset=0",
-      "use_api": true,
-      "required_headers": [
-        "Authorization"
-      ],
-      "disabled_extends": {
-        "path": true,
-        "headers": true,
-        "list": true,
-        "params": true
-      },
-      "list": {
-        "selector": "data.list"
-      },
-      "fields": {
-        "id": {
-          "selector": "message_key"
-        },
-        "title": {
-          "selector": "title"
-        },
-        "content": {
-          "selector": "body"
-        },
-        "date": {
-          "selector": "sent_at",
-          "filters": [
-            {
-              "name": "timestamp"
-            }
-          ]
-        }
-      }
+      "disabled": true
     },
     "message_detail": {
       "disabled": true
     },
     "notice": {
-      "parser": "JsonPath",
-      "method": "GET",
-      "path": "/api/v1/notifications?limit=20&offset=0",
-      "use_api": true,
-      "required_headers": [
-        "Authorization"
-      ],
-      "disabled_extends": {
-        "path": true,
-        "headers": true,
-        "list": true,
-        "params": true
-      },
-      "fields": {
-        "content": {
-          "selector": "data.list.#(type==\"admin.broadcast\").body"
-        }
-      }
+      "disabled": true
     },
     "details": {
       "disabled": true
@@ -354,52 +303,10 @@
       "disabled": true
     },
     "get_rss": {
-      "parser": "JsonPath",
-      "method": "POST",
-      "path": "/api/v1/user-rcp/rss-token",
-      "use_api": true,
-      "required_headers": [
-        "Authorization"
-      ],
-      "headers": {
-        "Content-Type": "application/json"
-      },
-      "body": {},
-      "disabled_extends": {
-        "path": true,
-        "headers": true,
-        "list": true,
-        "params": true
-      },
-      "fields": {
-        "content": {
-          "selector": "data.rss_token",
-          "filters": [
-            {
-              "name": "append_left",
-              "args": "https://api.sunnypt.top/rss?token="
-            }
-          ]
-        }
-      }
+      "disabled": true
     },
     "token_refresh": {
-      "parser": "JsonPath",
-      "method": "GET",
-      "path": "/api/auth/session",
-      "disabled_extends": {
-        "path": true,
-        "headers": true,
-        "list": true,
-        "params": true,
-        "fields": true,
-        "field": true
-      },
-      "fields": {
-        "content": {
-          "selector": "data.accessToken"
-        }
-      }
+      "disabled": true
     }
   }
 }
