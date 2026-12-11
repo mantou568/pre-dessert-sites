@@ -1,0 +1,339 @@
+{
+  "id": "torrentleech",
+  "name": "TorrentLeech",
+  "domain": "https://www.torrentleech.org",
+  "additional_domain": [
+    "https://www.torrentleech.cc",
+    "https://www.torrentleech.me",
+    "https://www.tleechreload.org",
+    "https://www.tlgetin.cc"
+  ],
+  "public": false,
+  "schema": "NexusPHP",
+  "required": {
+    "cookie": true,
+    "sign_in": false,
+    "user_id": false
+  },
+  "meta": {
+    "has_free": true,
+    "has_2x_free": false,
+    "has_hr": false,
+    "has_cover": false,
+    "shoutbox": false
+  },
+  "first_page_offset": 1,
+  "category": {
+    "movie": [
+      { "id": 1, "cat": "Movies", "desc": "Movies" },
+      { "id": 8, "cat": "Movies", "desc": "Movies Cam" },
+      { "id": 9, "cat": "Movies", "desc": "Movies TS/TC" },
+      { "id": 11, "cat": "Movies", "desc": "Movies DVDRip/DVDScreener" },
+      { "id": 12, "cat": "Movies", "desc": "Movies DVD-R" },
+      { "id": 13, "cat": "Movies", "desc": "Movies Bluray" },
+      { "id": 14, "cat": "Movies", "desc": "Movies BlurayRip" },
+      { "id": 15, "cat": "Movies", "desc": "Movies Boxsets" },
+      { "id": 29, "cat": "Movies", "desc": "Movies Documentaries" },
+      { "id": 36, "cat": "Movies", "desc": "Movies Foreign" },
+      { "id": 37, "cat": "Movies", "desc": "Movies WEBRip" },
+      { "id": 43, "cat": "Movies", "desc": "Movies HDRip" },
+      { "id": 47, "cat": "Movies", "desc": "Movies 4K" }
+    ],
+    "tv": [
+      { "id": 2, "cat": "TV", "desc": "TV" },
+      { "id": 26, "cat": "TV", "desc": "TV Episodes" },
+      { "id": 27, "cat": "TV", "desc": "TV Boxsets" },
+      { "id": 32, "cat": "TV", "desc": "TV Episodes HD" },
+      { "id": 44, "cat": "TV", "desc": "TV Foreign" }
+    ],
+    "music": [
+      { "id": 4, "cat": "Music", "desc": "Music" },
+      { "id": 16, "cat": "Music", "desc": "Music videos" },
+      { "id": 31, "cat": "Music", "desc": "Music Audio" }
+    ]
+  },
+  "requests": {
+    "user_basic_info": {
+      "parser": "CssSelector",
+      "method": "GET",
+      "path": "/",
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "is_login": {
+          "selector": "a[href*='/user/account/logout']",
+          "attribute": "href",
+          "filters": [
+            { "name": "not_blank" }
+          ]
+        },
+        "id": {
+          "selector": "span.centerTopBar span.link[onclick*='/profile/'][onclick*='view']",
+          "filters": [
+            { "name": "strip" }
+          ]
+        },
+        "name": {
+          "selector": "span.centerTopBar span.link[onclick*='/profile/'][onclick*='view']",
+          "filters": [
+            { "name": "strip" }
+          ]
+        },
+        "uploaded": {
+          "selector": "span.centerTopBar div[title^='Uploaded'] span.link",
+          "filters": [
+            { "name": "strip" },
+            { "name": "byte_size" }
+          ]
+        },
+        "downloaded": {
+          "selector": "span.centerTopBar div[title^='Downloaded'] span.link",
+          "filters": [
+            { "name": "strip" },
+            { "name": "byte_size" }
+          ]
+        },
+        "ratio": {
+          "selector": "span.centerTopBar div[title='Ratio']",
+          "filters": [
+            { "name": "re_search", "args": ["([0-9.]+)", 1] }
+          ]
+        },
+        "bonus": {
+          "selector": "span.centerTopBar span.total-TL-points",
+          "filters": [
+            { "name": "strip" },
+            { "name": "replace", "args": [",", ""] }
+          ]
+        }
+      }
+    },
+    "user_details": {
+      "parser": "XPath",
+      "method": "GET",
+      "path": "/profile/{userId}/view",
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "level": {
+          "selector": "//div[contains(@class,'label-user-class')]",
+          "filters": [
+            { "name": "strip" }
+          ]
+        }
+      }
+    },
+    "search": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "path": "/torrents/browse/list",
+      "params": {
+        "query": ["{keyword}"],
+        "page": ["{page}"]
+      },
+      "headers": {
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "list": {
+        "selector": "torrentList"
+      },
+      "fields": {
+        "id": {
+          "selector": "fid"
+        },
+        "category": {
+          "selector": "categoryID"
+        },
+        "title": {
+          "selector": "name",
+          "filters": [
+            { "name": "strip" }
+          ]
+        },
+        "details": {
+          "selector": "fid",
+          "filters": [
+            { "name": "append_left", "args": "/torrent/" }
+          ]
+        },
+        "download": {
+          "selector": "fid",
+          "filters": [
+            { "name": "append_left", "args": "/download/" },
+            { "name": "append_right", "args": "/download.torrent" }
+          ]
+        },
+        "size": {
+          "selector": "size"
+        },
+        "grabs": {
+          "selector": "completed"
+        },
+        "seeders": {
+          "selector": "seeders"
+        },
+        "leechers": {
+          "selector": "leechers"
+        },
+        "downloadvolumefactor": {
+          "selector": "download_multiplier"
+        },
+        "uploadvolumefactor": {
+          "filters": [
+            { "name": "constant", "args": "1" }
+          ]
+        },
+        "date_added": {
+          "selector": "addedTimestamp",
+          "filters": [
+            { "name": "timestamp", "args": ["2006-01-02 15:04:05"] },
+            { "name": "timezone", "args": ["+8"] }
+          ]
+        },
+        "imdb_id": {
+          "selector": "imdbID"
+        },
+        "labels": {
+          "selector": "tags.0"
+        }
+      }
+    },
+    "seeding_statistics": {
+      "parser": "CssSelector",
+      "method": "GET",
+      "path": "/profile/{userId}/seeding",
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "list": {
+        "selector": "table#profile-seedingTable tbody tr"
+      },
+      "fields": {
+        "size": {
+          "selector": "td:nth-child(2)",
+          "filters": [
+            { "name": "strip" },
+            { "name": "byte_size" }
+          ]
+        }
+      }
+    },
+    "details": {
+      "parser": "CssSelector",
+      "method": "GET",
+      "path": "/torrent/{id}",
+      "success_status_codes": [500],
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "absent": {
+          "selector": "body",
+          "selection": "html",
+          "filters": [
+            { "name": "regex", "args": "does not exist" }
+          ]
+        },
+        "free": {
+          "selector": "h2#torrentnameid span.labelfreeleech",
+          "filters": [
+            { "name": "not_blank" }
+          ]
+        },
+        "peer_count": {
+          "selector": "span.seeders-text",
+          "filters": [
+            { "name": "re_search", "args": ["(\\d+)", 1] }
+          ]
+        }
+      }
+    },
+    "download_link": {
+      "parser": "CssSelector",
+      "method": "GET",
+      "path": "/torrent/{id}",
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "url": {
+          "selector": "#detailsDownloadButton",
+          "attribute": "href"
+        }
+      }
+    },
+    "rss": { "disabled": true },
+    "get_rss": { "disabled": true },
+    "messages": { "disabled": true },
+    "message_detail": { "disabled": true },
+    "notice": { "disabled": true },
+    "sign_in": { "disabled": true },
+    "my_hr": { "disabled": true },
+    "get_subtitle_url": { "disabled": true },
+    "shoutbox": { "disabled": true },
+    "seeding_count": { "disabled": true },
+    "seeding_size": { "disabled": true },
+    "mark_as_read": { "disabled": true },
+    "token_refresh": { "disabled": true }
+  }
+}
