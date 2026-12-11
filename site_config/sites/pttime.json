@@ -118,6 +118,19 @@
               "name": "not_blank"
             }
           ]
+        },
+        "bonus": {
+          "selector": "*",
+          "selection": "html",
+          "filters": [
+            {
+              "name": "re_search",
+              "args": [
+                "mybonus\\.php[^>]*>[^<]*</a>]：([\\d,.]+)",
+                1
+              ]
+            }
+          ]
         }
       },
       "path": ""

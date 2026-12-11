@@ -137,37 +137,33 @@
       }
     },
     "seeding_statistics": {
-      "parser": "XPath",
+      "disabled": true
+    },
+    "seeding_count": {
+      "parser": "JsonPath",
       "method": "GET",
-      "path": "/userdetails.php?id={userId}",
-      "headers": {
-        "Referer": "{domain}/userdetails.php?id={userId}"
+      "path": "/api/userdetails.php",
+      "disabled_extends": {
+        "headers": true,
+        "list": true
       },
+      "fields": {
+        "count": {
+          "selector": "torrentStats.seeding"
+        }
+      }
+    },
+    "seeding_size": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "path": "/api/userdetails.php",
       "disabled_extends": {
         "headers": true,
         "list": true
       },
       "fields": {
         "size": {
-          "selector": "//td[contains(., '当前做种')]/following-sibling::td[1]",
-          "filters": [
-            {
-              "name": "re_search",
-              "args": ["([\\d,.]+\\s+(?:T|G|M|K|P)i?B)", 1]
-            },
-            {
-              "name": "byte_size"
-            }
-          ]
-        },
-        "count": {
-          "selector": "//td[contains(., 'Tracker')]/following-sibling::td[1]",
-          "filters": [
-            {
-              "name": "re_search",
-              "args": ["(\\d+)\\s+seeding", 1]
-            }
-          ]
+          "selector": "torrentStats.seedingBytes"
         }
       }
     },

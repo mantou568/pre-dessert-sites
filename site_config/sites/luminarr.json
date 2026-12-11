@@ -285,8 +285,22 @@
                 {
                   "name": "replace",
                   "args": [
-                    " ",
-                    " "
+                    "\u202f",
+                    ""
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    "\u00a0",
+                    ""
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    " ",
+                    ""
                   ]
                 },
                 {
@@ -314,8 +328,22 @@
                 {
                   "name": "replace",
                   "args": [
-                    " ",
-                    " "
+                    "\u202f",
+                    ""
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    "\u00a0",
+                    ""
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    " ",
+                    ""
                   ]
                 },
                 {
@@ -347,7 +375,21 @@
                 {
                   "name": "replace",
                   "args": [
-                    " ",
+                    "\u202f",
+                    ""
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    "\u00a0",
+                    ""
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    " ",
                     ""
                   ]
                 },
@@ -365,6 +407,27 @@
               "filters": [
                 {
                   "name": "strip"
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    "\u202f",
+                    ""
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    "\u00a0",
+                    ""
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    " ",
+                    ""
+                  ]
                 },
                 {
                   "name": "replace",

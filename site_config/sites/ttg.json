@@ -421,7 +421,7 @@
       "method": "GET",
       "path": "/userdetails.php?id={userId}",
       "list": {
-        "selector": "//font[contains(text(),'上传量')]/following-sibling::font[1]/a/text()[1]",
+        "selector": "//table[contains(@class, 'main')]/tbody[tr/td[text()='TTL']]/tr[position()>1]",
         "next_page": {
           "selector": "//a[contains(text(), '下一页') or contains(text(), '下一頁')]/@href"
         }
