@@ -1,123 +1,657 @@
 {
   "id": "ptskit",
   "name": "拾刻",
-  "domain": "https://www.ptskit.com",
-  "additional_domain": ["https://www.ptskit.org"],
+  "domain": "https://www.stageabove.top",
+  "api": "https://www.stageabove.top",
   "public": false,
   "schema": "NexusPHP",
+  "first_page_offset": 1,
   "required": {
-    "cookie": true,
-    "sign_in": true
+    "cookie": false,
+    "sign_in": false
   },
   "meta": {
     "has_free": true,
     "has_2x_free": true,
-    "has_hr": false,
-    "has_cover": true
+    "has_hr": true,
+    "has_cover": false
   },
   "category": {
     "movie": [
       {
-        "id": 401,
+        "id": 3,
         "cat": "Movies",
         "desc": "Movies/电影"
       }
     ],
     "tv": [
       {
-        "id": 404,
+        "id": 1,
+        "cat": "TV/Other",
+        "desc": "Short Drama/短剧"
+      },
+      {
+        "id": 4,
+        "cat": "TV",
+        "desc": "TV Series/剧集"
+      },
+      {
+        "id": 5,
+        "cat": "TV/Anime",
+        "desc": "Anime/动漫"
+      },
+      {
+        "id": 9,
+        "cat": "TV/Sport",
+        "desc": "Sports/体育"
+      },
+      {
+        "id": 10,
         "cat": "TV/Documentary",
         "desc": "Documentaries/纪录片"
+      }
+    ],
+    "music": [
+      {
+        "id": 8,
+        "cat": "Audio",
+        "desc": "Music/音乐"
       },
       {
-        "id": 405,
-        "cat": "TV/Anime",
-        "desc": "Animations/动漫"
+        "id": 11,
+        "cat": "Audio/Video",
+        "desc": "Music Video/MV"
+      }
+    ],
+    "book": [
+      {
+        "id": 2,
+        "cat": "Audio/Audiobook",
+        "desc": "Audiobooks/有声书"
       },
       {
-        "id": 402,
-        "cat": "TV",
-        "desc": "TV Series/连续剧"
-      },
+        "id": 6,
+        "cat": "Books/Comics",
+        "desc": "Manga/漫画"
+      }
+    ],
+    "game": [
       {
-        "id": 416,
-        "cat": "TV",
-        "desc": "TV Series/电视节目"
-      },
+        "id": 7,
+        "cat": "Console",
+        "desc": "Games/游戏"
+      }
+    ],
+    "other": [
       {
-        "id": 403,
-        "cat": "TV",
-        "desc": "TV Shows/综艺"
-      },
-      {
-        "id": 408,
-        "cat": "TV",
-        "desc": "Short Play/短剧"
+        "id": 12,
+        "cat": "Other",
+        "desc": "Other/其他"
       }
     ]
   },
   "requests": {
-    "search": {
+    "favicon": {
+      "path": "/pic/logo.png"
+    },
+    "user_basic_info": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "use_api": true,
+      "required_headers": [
+        "Authorization"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
       "fields": {
-        "labels": {
-          "selector": "td.embedded > span[title]",
-          "array": true
-        },
-        "description": {
-          "selector": "td.embedded",
-          "remove": "span,a,img,font,b,br",
-          "contents": -1
-        },
-        "hr_days": {
+        "is_login": {
+          "selector": "code",
           "filters": [
             {
-              "name": "constant",
+              "name": "eq",
+              "args": "0"
+            }
+          ]
+        },
+        "id": {
+          "selector": "data.user.id"
+        },
+        "name": {
+          "selector": "data.user.username"
+        },
+        "uploaded": {
+          "selector": "data.user.uploaded"
+        },
+        "downloaded": {
+          "selector": "data.user.downloaded"
+        },
+        "ratio": {
+          "selector": "data.user.ratio"
+        },
+        "bonus": {
+          "selector": "data.user.seedbonus"
+        }
+      },
+      "path": "/api/v1/profile/overview"
+    },
+    "user_details": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "use_api": true,
+      "required_headers": [
+        "Authorization"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "level": {
+          "selector": "data.user.class_name"
+        },
+        "join_at": {
+          "selector": "data.user.added",
+          "filters": [
+            {
+              "name": "timestamp",
+              "args": [
+                "2006-01-02T15:04:05.999999999Z07:00",
+                "2006-01-02T15:04:05Z07:00"
+              ]
+            }
+          ]
+        },
+        "last_accessed": {
+          "selector": "data.user.last_access",
+          "filters": [
+            {
+              "name": "timestamp",
+              "args": [
+                "2006-01-02T15:04:05.999999999Z07:00",
+                "2006-01-02T15:04:05Z07:00"
+              ]
+            }
+          ]
+        }
+      },
+      "path": "/api/v1/profile/overview"
+    },
+    "seeding_statistics": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "use_api": true,
+      "required_headers": [
+        "Authorization"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "count": {
+          "selector": "data.stats.seeding"
+        }
+      },
+      "path": "/api/v1/profile/overview"
+    },
+    "search": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "use_api": true,
+      "required_headers": [
+        "Authorization"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "id": {
+          "selector": "id"
+        },
+        "category": {
+          "selector": "category"
+        },
+        "title": {
+          "selector": "name"
+        },
+        "description": {
+          "selector": "small_descr"
+        },
+        "details": {
+          "selector": "id",
+          "filters": [
+            {
+              "name": "append_left",
+              "args": "/torrents/"
+            }
+          ]
+        },
+        "download": {
+          "selector": "id",
+          "filters": [
+            {
+              "name": "append_left",
+              "args": "/api/v1/torrents/"
+            },
+            {
+              "name": "append_right",
+              "args": "/download"
+            }
+          ]
+        },
+        "size": {
+          "selector": "size"
+        },
+        "grabs": {
+          "selector": "times_completed"
+        },
+        "seeders": {
+          "selector": "seeders"
+        },
+        "leechers": {
+          "selector": "leechers"
+        },
+        "date_added": {
+          "selector": "added",
+          "filters": [
+            {
+              "name": "timestamp",
+              "args": [
+                "2006-01-02T15:04:05.999999999Z07:00",
+                "2006-01-02T15:04:05Z07:00"
+              ]
+            }
+          ]
+        },
+        "downloadvolumefactor": {
+          "selector": "promotion.down_multiplier"
+        },
+        "uploadvolumefactor": {
+          "selector": "promotion.up_multiplier"
+        },
+        "labels": {
+          "selector": "tag_names",
+          "array": true
+        }
+      },
+      "path": "/api/v1/torrents",
+      "params": {
+        "page": [
+          "{page}"
+        ],
+        "per_page": [
+          "100"
+        ],
+        "search": [
+          "{keyword}"
+        ],
+        "sort": [
+          "id"
+        ],
+        "order": [
+          "desc"
+        ]
+      },
+      "list": {
+        "selector": "data.items"
+      }
+    },
+    "details": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "use_api": true,
+      "required_headers": [
+        "Authorization"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "absent": {
+          "selector": "code",
+          "filters": [
+            {
+              "name": "eq",
+              "args": "404"
+            }
+          ]
+        },
+        "free": {
+          "selector": "data.promotion.down_multiplier",
+          "filters": [
+            {
+              "name": "eq",
+              "args": "0"
+            }
+          ]
+        },
+        "2x_free": {
+          "selector": "[data.promotion.down_multiplier,data.promotion.up_multiplier]",
+          "filters": [
+            {
+              "name": "regex",
+              "args": "^\\[\\s*0\\s*,\\s*2\\s*\\]$"
+            }
+          ]
+        },
+        "hr": {
+          "selector": "data.hr",
+          "filters": [
+            {
+              "name": "eq",
               "args": "1"
+            }
+          ]
+        },
+        "peer_count": {
+          "selector": "data.seeders"
+        },
+        "enclosure": {
+          "selector": "data.id",
+          "filters": [
+            {
+              "name": "append_left",
+              "args": "/api/v1/torrents/"
+            },
+            {
+              "name": "append_right",
+              "args": "/download"
+            }
+          ]
+        }
+      },
+      "path": "/api/v1/torrents/{id}",
+      "success_status_codes": [
+        200,
+        404
+      ]
+    },
+    "messages": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "use_api": true,
+      "required_headers": [
+        "Authorization"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "id": {
+          "selector": "id"
+        },
+        "title": {
+          "selector": "subject"
+        },
+        "date": {
+          "selector": "created_at",
+          "filters": [
+            {
+              "name": "timestamp",
+              "args": [
+                "2006-01-02T15:04:05.999999999Z07:00",
+                "2006-01-02T15:04:05Z07:00"
+              ]
+            }
+          ]
+        },
+        "link": {
+          "selector": "id",
+          "filters": [
+            {
+              "name": "append_left",
+              "args": "/api/v1/messages/"
+            }
+          ]
+        }
+      },
+      "path": "/api/v1/messages",
+      "params": {
+        "box": [
+          "inbox"
+        ],
+        "page": [
+          "{page}"
+        ],
+        "per_page": [
+          "100"
+        ]
+      },
+      "list": {
+        "selector": "data.items"
+      }
+    },
+    "message_detail": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "use_api": true,
+      "required_headers": [
+        "Authorization"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "title": {
+          "selector": "data.message.subject"
+        },
+        "content": {
+          "selector": "data.message.body"
+        },
+        "date": {
+          "selector": "data.message.created_at",
+          "filters": [
+            {
+              "name": "timestamp",
+              "args": [
+                "2006-01-02T15:04:05.999999999Z07:00",
+                "2006-01-02T15:04:05Z07:00"
+              ]
             }
           ]
         }
       }
     },
-    "seeding_statistics": {
-      "parser": "XPath",
+    "notice": {
+      "parser": "JsonPath",
       "method": "GET",
-      "path": "/getusertorrentlistajax.php?userid={userId}&type=seeding",
+      "use_api": true,
+      "required_headers": [
+        "Authorization"
+      ],
       "headers": {
-        "Referer": "{domain}/userdetails.php?id={userId}"
+        "Accept": "application/json"
       },
       "disabled_extends": {
+        "path": true,
         "headers": true,
-        "list": true
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "list": true,
+        "fields": true,
+        "field": true
       },
       "fields": {
-        "count": {
-          "selector": "//div[contains(., '条记录') and contains(., '总大小')]",
+        "id": {
+          "selector": "id"
+        },
+        "title": {
+          "selector": "title"
+        },
+        "content": {
+          "selector": "body"
+        },
+        "date": {
+          "any": [
+            {
+              "selector": "updated_at"
+            },
+            {
+              "selector": "added"
+            }
+          ],
           "filters": [
             {
-              "name": "re_search",
-              "args": ["(\\d+)", 1]
+              "name": "timestamp",
+              "args": [
+                "2006-01-02T15:04:05.999999999Z07:00",
+                "2006-01-02T15:04:05Z07:00"
+              ]
             }
           ]
-        },
-        "size": {
-          "selector": "//div[contains(., '条记录') and contains(., '总大小')]",
+        }
+      },
+      "path": "/api/v1/news",
+      "list": {
+        "selector": "data.items"
+      }
+    },
+    "get_rss": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "use_api": true,
+      "required_headers": [
+        "Authorization"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "content": {
+          "selector": "data.user.passkey",
+          "filters": [
+            {
+              "name": "append_left",
+              "args": "https://www.stageabove.top/rss/feed?passkey="
+            },
+            {
+              "name": "append_right",
+              "args": "&rows=50&lang=zh-CN&incldesc=1&icat=1&ismalldescr=1&isize=1"
+            }
+          ]
+        }
+      },
+      "path": "/api/v1/profile/overview",
+      "tags": [
+        "rss"
+      ]
+    },
+    "sign_in": {
+      "disabled": true
+    },
+    "my_hr": {
+      "disabled": true
+    },
+    "get_subtitle_url": {
+      "disabled": true
+    },
+    "shoutbox": {
+      "disabled": true
+    },
+    "rss": {
+      "fields": {
+        "id": {
+          "selector": "//link",
           "filters": [
             {
               "name": "re_search",
-              "args": ["总大小：(.*)", 1]
-            },
-            {
-              "name": "strip"
-            },
-            {
-              "name": "byte_size"
+              "args": [
+                "/torrents/(\\d+)",
+                1
+              ]
             }
           ]
         }
       }
     }
-  },
-  "my_hr": {
-    "path": "/myhr.php?status=1"
   }
 }

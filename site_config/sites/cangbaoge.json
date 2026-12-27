@@ -2,10 +2,12 @@
   "id": "cangbaoge",
   "name": "藏宝阁",
   "domain": "https://cangbao.ge",
+  "api": "https://cangbao.ge",
   "public": false,
   "schema": "NexusPHP",
+  "first_page_offset": 1,
   "required": {
-    "cookie": true,
+    "cookie": false,
     "sign_in": true
   },
   "meta": {
@@ -18,104 +20,449 @@
       {
         "id": 401,
         "cat": "Movies",
-        "desc": "Movies/电影"
+        "desc": "电影"
       },
       {
-        "id": 406,
+        "id": 409,
         "cat": "Movies",
-        "desc": "Music Videos/音樂短片/演唱會"
-      },
-      {
-        "id": 407,
-        "cat": "Movies/Sports",
-        "desc": "Sports/体育"
+        "desc": "音乐"
       }
     ],
     "tv": [
       {
-        "id": 404,
-        "cat": "TV/Documentary",
-        "desc": "Documentaries/纪录片"
-      },
-      {
-        "id": 405,
-        "cat": "TV/Anime",
-        "desc": "Animations/动漫"
-      },
-      {
         "id": 402,
         "cat": "TV",
-        "desc": "TV Series/连续剧"
+        "desc": "剧集"
       },
       {
         "id": 403,
         "cat": "TV",
-        "desc": "TV Shows/综艺"
+        "desc": "短剧"
+      },
+      {
+        "id": 404,
+        "cat": "TV/Anime",
+        "desc": "动画"
+      },
+      {
+        "id": 405,
+        "cat": "TV/Anime",
+        "desc": "动漫"
+      },
+      {
+        "id": 406,
+        "cat": "TV",
+        "desc": "儿童"
+      },
+      {
+        "id": 407,
+        "cat": "TV",
+        "desc": "综艺"
+      },
+      {
+        "id": 408,
+        "cat": "TV/Documentary",
+        "desc": "纪录"
       }
     ]
   },
   "requests": {
-    "search": {
+    "favicon": {
+      "parser": "None",
+      "method": "GET",
+      "path": "/favicon.ico"
+    },
+    "user_basic_info": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "path": "/api/v1/profile",
+      "use_api": true,
+      "required_headers": [
+        "X-API-Key"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
       "fields": {
-        "labels": {
-          "selector": "td.embedded > span[title]",
-          "array": true
+        "signed_in": {
+          "selector": "data.checked_in_today"
         },
-        "description": {
-          "selector": "td.embedded",
-          "remove": "span,a,img,font,b,br",
-          "contents": -1
+        "id": {
+          "selector": "data.id"
         },
-        "hr_days": {
+        "name": {
+          "selector": "data.username"
+        },
+        "uploaded": {
+          "selector": "data.uploaded"
+        },
+        "downloaded": {
+          "selector": "data.downloaded"
+        },
+        "ratio": {
+          "selector": "data.ratio"
+        },
+        "bonus": {
+          "selector": "data.bonus"
+        },
+        "is_login": {
+          "selector": "ok",
           "filters": [
             {
-              "name": "constant",
-              "args": "1"
+              "name": "eq",
+              "args": "true"
             }
           ]
         }
       }
     },
-    "seeding_statistics": {
-      "parser": "XPath",
+    "user_details": {
+      "parser": "JsonPath",
       "method": "GET",
-      "path": "/getusertorrentlistajax.php?userid={userId}&type=seeding",
+      "path": "/api/v1/profile",
+      "use_api": true,
+      "required_headers": [
+        "X-API-Key"
+      ],
       "headers": {
-        "Referer": "{domain}/userdetails.php?id={userId}"
+        "Accept": "application/json"
       },
       "disabled_extends": {
+        "path": true,
         "headers": true,
-        "list": true
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
       },
       "fields": {
-        "count": {
-          "selector": "//div[contains(., '条记录') and contains(., '总大小')]",
-          "filters": [
-            {
-              "name": "re_search",
-              "args": ["(\\d+)", 1]
-            }
-          ]
+        "level": {
+          "selector": "data.level_label"
         },
+        "join_at": {
+          "selector": "data.created_at"
+        },
+        "last_accessed": {
+          "selector": "data.last_seen"
+        }
+      }
+    },
+    "seeding_statistics": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "path": "/api/v1/me/seeding",
+      "use_api": true,
+      "required_headers": [
+        "X-API-Key"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
         "size": {
-          "selector": "//div[contains(., '条记录') and contains(., '总大小')]",
+          "selector": "size"
+        }
+      },
+      "params": {
+        "page": [
+          "{page}"
+        ],
+        "per_page": [
+          "100"
+        ]
+      },
+      "list": {
+        "selector": "data.items",
+        "next_page": {
+          "selector": "data.items.99.id",
           "filters": [
             {
-              "name": "re_search",
-              "args": ["总大小：(.*)", 1]
-            },
-            {
-              "name": "strip"
-            },
-            {
-              "name": "byte_size"
+              "name": "not_blank",
+              "args": [
+                "/api/v1/me/seeding",
+                ""
+              ]
             }
           ]
         }
       }
+    },
+    "search": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "path": "/api/v1/torrents",
+      "use_api": true,
+      "required_headers": [
+        "X-API-Key"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "id": {
+          "selector": "id"
+        },
+        "category": {
+          "selector": "category",
+          "filters": [
+            {
+              "name": "case",
+              "args": {
+                "movie": 401,
+                "tv": 402,
+                "short": 403,
+                "animation": 404,
+                "anime": 405,
+                "kids": 406,
+                "variety": 407,
+                "documentary": 408,
+                "music": 409,
+                "book": 410
+              }
+            }
+          ]
+        },
+        "title": {
+          "selector": "title"
+        },
+        "description": {
+          "selector": "subtitle"
+        },
+        "details": {
+          "selector": "detail_url"
+        },
+        "download": {
+          "selector": "download_url"
+        },
+        "size": {
+          "selector": "size"
+        },
+        "grabs": {
+          "selector": "completed"
+        },
+        "seeders": {
+          "selector": "seeders"
+        },
+        "leechers": {
+          "selector": "leechers"
+        },
+        "date_added": {
+          "selector": "created_at"
+        },
+        "cover": {
+          "any": [
+            {
+              "selector": "poster"
+            },
+            {
+              "selector": "tmdb.poster"
+            }
+          ]
+        },
+        "labels": {
+          "selector": "tags",
+          "array": true
+        },
+        "downloadvolumefactor": {
+          "selector": "promotion",
+          "filters": [
+            {
+              "name": "case",
+              "args": {
+                "none": 1,
+                "free": 0,
+                "half": 0.5,
+                "2x": 1,
+                "2xfree": 0,
+                "2xhalf": 0.5,
+                "30pct": 0.3
+              }
+            }
+          ]
+        },
+        "uploadvolumefactor": {
+          "selector": "promotion",
+          "filters": [
+            {
+              "name": "case",
+              "args": {
+                "none": 1,
+                "free": 1,
+                "half": 1,
+                "2x": 2,
+                "2xfree": 2,
+                "2xhalf": 2,
+                "30pct": 1
+              }
+            }
+          ]
+        }
+      },
+      "params": {
+        "keyword": [
+          "{keyword}"
+        ],
+        "page": [
+          "{page}"
+        ],
+        "per_page": [
+          "25"
+        ]
+      },
+      "list": {
+        "selector": "data.items"
+      }
+    },
+    "details": {
+      "parser": "JsonPath",
+      "method": "GET",
+      "path": "/api/v1/torrents/{id}",
+      "use_api": true,
+      "required_headers": [
+        "X-API-Key"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "free": {
+          "selector": "data.promotion",
+          "filters": [
+            {
+              "name": "regex",
+              "args": "^(free|2xfree)$"
+            }
+          ]
+        },
+        "2x_free": {
+          "selector": "data.promotion",
+          "filters": [
+            {
+              "name": "eq",
+              "args": "2xfree"
+            }
+          ]
+        },
+        "peer_count": {
+          "selector": "data.seeders"
+        },
+        "enclosure": {
+          "selector": "data.download_url"
+        }
+      }
+    },
+    "sign_in": {
+      "parser": "JsonPath",
+      "method": "POST",
+      "path": "/api/checkin",
+      "use_api": true,
+      "required_headers": [
+        "X-API-Key"
+      ],
+      "headers": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "signed_in": {
+          "selector": "ok",
+          "filters": [
+            {
+              "name": "eq",
+              "args": "true"
+            }
+          ]
+        },
+        "message": {
+          "selector": "error"
+        }
+      },
+      "body": {}
+    },
+    "messages": {
+      "disabled": true
+    },
+    "message_detail": {
+      "disabled": true
+    },
+    "notice": {
+      "disabled": true
+    },
+    "my_hr": {
+      "disabled": true
+    },
+    "get_rss": {
+      "disabled": true
+    },
+    "get_subtitle_url": {
+      "disabled": true
+    },
+    "shoutbox": {
+      "disabled": true
     }
-  },
-  "my_hr": {
-    "path": "/myhr.php?status=1"
   }
 }
