@@ -7,7 +7,7 @@
   "schema": "NexusPHP",
   "required": {
     "cookie": true,
-    "sign_in": false
+    "sign_in": true
   },
   "meta": {
     "has_free": true,
@@ -660,7 +660,57 @@
       "disabled": true
     },
     "sign_in": {
-      "disabled": true
+      "parser": "JsonPath",
+      "method": "POST",
+      "path": "/api/daily/claim",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Origin": "{domain}",
+        "Referer": "{domain}/arcade/daily"
+      },
+      "body": {},
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "list": true,
+        "fields": true,
+        "field": true,
+        "success_status_codes": true
+      },
+      "success_status_codes": [
+        200,
+        409
+      ],
+      "fields": {
+        "signed_in": {
+          "any": [
+            {
+              "selector": "kind",
+              "filters": [
+                {
+                  "name": "not_blank"
+                }
+              ]
+            },
+            {
+              "selector": "error",
+              "filters": [
+                {
+                  "name": "eq",
+                  "args": "daily_claimed"
+                }
+              ]
+            }
+          ]
+        },
+        "message": {
+          "selector": "error"
+        }
+      }
     }
   },
   "first_page_offset": 1
