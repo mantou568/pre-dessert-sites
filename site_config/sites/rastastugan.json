@@ -3,6 +3,7 @@
   "name": "Rastastugan",
   "domain": "https://rastastugan.org",
   "encoding": "UTF-8",
+  "first_page_offset": 1,
   "public": false,
   "schema": "NexusPHP",
   "required": {
@@ -252,18 +253,21 @@
       "method": "GET",
       "path": "torrents",
       "params": {
-        "search": [
-          "{keyword}"
-        ],
         "perPage": [
           "100"
         ],
         "view": [
           "list"
+        ],
+        "name": [
+          "{keyword}"
+        ],
+        "page": [
+          "{page}"
         ]
       },
       "list": {
-        "selector": "table.data-table > tbody > tr"
+        "selector": "table.data-table > tbody > tr[data-torrent-id]"
       },
       "fields": {
         "id": {
@@ -273,8 +277,8 @@
             {
               "name": "re_search",
               "args": [
-                "\\d+",
-                0
+                "/torrents/(\\d+)",
+                1
               ]
             }
           ]
@@ -287,7 +291,7 @@
           "attribute": "href"
         },
         "download": {
-          "selector": "a[href*='/torrents/download/']",
+          "selector": "a[href*=\"/torrents/download/\"]",
           "attribute": "href"
         },
         "date_added": {
@@ -317,17 +321,80 @@
           "selector": "td.torrent-search--list__completed > a"
         },
         "downloadvolumefactor": {
-          "case": {
-            "i.torrent-icons__freeleech": 0,
-            "*": 1
-          }
+          "any": [
+            {
+              "selector": "i.torrent-icons__freeleech",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0,
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "selector": "i.torrent-icons__25percent",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0.75,
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "selector": "i.torrent-icons__50percent",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0.5,
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "selector": "i.torrent-icons__75percent",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0.25,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
         },
         "uploadvolumefactor": {
-          "case": {
-            "i.torrent-icons__double-upload": 2,
-            "*": 1
-          }
+          "selector": "i.torrent-icons__double-upload",
+          "attribute": "class",
+          "filters": [
+            {
+              "name": "not_blank",
+              "args": [
+                2,
+                1
+              ]
+            }
+          ]
         }
+      },
+      "disabled_extends": {
+        "params": true,
+        "list": true,
+        "fields": true,
+        "field": true
       }
     },
     "messages": {

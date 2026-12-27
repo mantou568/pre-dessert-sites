@@ -110,16 +110,22 @@
           ]
         },
         "uploaded": {
-          "selector": "//div[@id='menu_lists_text']/div[contains(span,'上传量')]/text()[last()]",
+          "selector": "//div[contains(concat(' ',normalize-space(@class),' '),' userstat--upload ')]/strong/text()",
           "filters": [
+            {
+              "name": "strip"
+            },
             {
               "name": "byte_size"
             }
           ]
         },
         "downloaded": {
-          "selector": "//div[@id='menu_lists_text']/div[contains(span,'下载量')]/text()[last()]",
+          "selector": "//div[contains(concat(' ',normalize-space(@class),' '),' userstat--download ')]/strong/text()",
           "filters": [
+            {
+              "name": "strip"
+            },
             {
               "name": "byte_size"
             }
@@ -128,43 +134,12 @@
         "bonus": {
           "any": [
             {
-              "selector": "//a[contains(@href,'mybonus.php')]/following-sibling::text()[normalize-space()][1]",
-              "filters": [
-                {
-                  "name": "replace",
-                  "args": [
-                    ",",
-                    ""
-                  ]
-                },
-                {
-                  "name": "strip"
-                }
-              ]
-            },
-            {
-              "selector": "//td[normalize-space()='魔力值']/following-sibling::td[1]/text()[normalize-space()][1]",
-              "filters": [
-                {
-                  "name": "replace",
-                  "args": [
-                    ",",
-                    ""
-                  ]
-                },
-                {
-                  "name": "strip"
-                }
-              ]
-            },
-            {
-              "selector": "*",
-              "selection": "html",
+              "selector": "//a[contains(concat(' ',normalize-space(@class),' '),' userbar__bonus-value ') and contains(@href,'mybonus.php')]",
               "filters": [
                 {
                   "name": "re_search",
                   "args": [
-                    "mybonus\\.php[\\s\\S]{0,300}</a>\\s*([\\d,]+(?:\\.\\d+)?)",
+                    "([0-9][0-9,]*(?:\\.[0-9]+)?)",
                     1
                   ]
                 },

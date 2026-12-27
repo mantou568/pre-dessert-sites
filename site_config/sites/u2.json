@@ -151,6 +151,81 @@
         "Referer": "https://u2.dmhy.org/showup.php",
         "content-type": "application/x-www-form-urlencoded"
       }
+    },
+    "seeding_statistics": {
+      "parser": "XPath",
+      "method": "GET",
+      "path": "/getusertorrentlistajax.php?userid={userId}&type=seeding",
+      "headers": {
+        "Referer": "{domain}/userdetails.php?id={userId}"
+      },
+      "disabled_extends": {
+        "headers": true,
+        "list": true,
+        "fields": true
+      },
+      "fields": {
+        "count": {
+          "selector": "//b[following-sibling::text()[contains(., '条记录')]]/text()",
+          "filters": [
+            {
+              "name": "replace",
+              "args": [
+                ",",
+                ""
+              ]
+            },
+            {
+              "name": "strip"
+            }
+          ]
+        },
+        "size": {
+          "selector": "//b[following-sibling::text()[contains(., '条记录')]]/following-sibling::text()[contains(., '条记录')][1]",
+          "filters": [
+            {
+              "name": "replace",
+              "args": [
+                " ",
+                " "
+              ]
+            },
+            {
+              "name": "re_search",
+              "args": [
+                "大小\\s*([0-9]+(?:\\.[0-9]+)?\\s*(?:[KMGTPE]i?B|B))",
+                1
+              ]
+            },
+            {
+              "name": "byte_size"
+            }
+          ]
+        }
+      }
+    },
+    "user_basic_info": {
+      "fields": {
+        "bonus": {
+          "any": [
+            {
+              "selector": "//a[normalize-space(.)='UCoin']/following-sibling::span[1][contains(@class, 'ucoin-notation')]",
+              "filters": [
+                {
+                  "name": "replace",
+                  "args": [
+                    ",",
+                    ""
+                  ]
+                },
+                {
+                  "name": "strip"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   }
 }

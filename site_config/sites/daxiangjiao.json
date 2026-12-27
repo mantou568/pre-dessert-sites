@@ -85,6 +85,9 @@
           "remove": "span,a,img,font,b,br",
           "contents": -1
         }
+      },
+      "list": {
+        "selector": "table.torrents tr:has(table.torrentname):haschild(td.rowfollow:nth-child(8))"
       }
     },
     "sign_in": {

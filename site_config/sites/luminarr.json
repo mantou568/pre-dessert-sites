@@ -3,6 +3,7 @@
   "name": "Luminarr",
   "domain": "https://luminarr.me",
   "encoding": "UTF-8",
+  "first_page_offset": 1,
   "public": false,
   "schema": "NexusPHP",
   "required": {
@@ -641,177 +642,146 @@
       "params": {
         "name": [
           "{keyword}"
+        ],
+        "page": [
+          "{page}"
         ]
       },
       "list": {
-        "selector": "table.data-table > tbody > tr"
+        "selector": "table.data-table > tbody > tr[data-torrent-id]"
       },
       "fields": {
         "id": {
-          "any": [
+          "selector": "a.torrent-search--list__name",
+          "attribute": "href",
+          "filters": [
             {
-              "selector": "a.torrent-search--list__name",
-              "attribute": "href",
-              "filters": [
-                {
-                  "name": "re_search",
-                  "args": [
-                    "/torrents/(\\d+)",
-                    1
-                  ]
-                }
-              ]
-            },
-            {
-              "selector": "a[href*='/torrents/']",
-              "attribute": "href",
-              "filters": [
-                {
-                  "name": "re_search",
-                  "args": [
-                    "/torrents/(\\d+)",
-                    1
-                  ]
-                }
+              "name": "re_search",
+              "args": [
+                "/torrents/(\\d+)",
+                1
               ]
             }
           ]
         },
         "title": {
-          "any": [
-            {
-              "selector": "a.torrent-search--list__name"
-            },
-            {
-              "selector": "a[href*='/torrents/']"
-            }
-          ]
+          "selector": "a.torrent-search--list__name"
         },
         "details": {
-          "any": [
-            {
-              "selector": "a.torrent-search--list__name",
-              "attribute": "href"
-            },
-            {
-              "selector": "a[href*='/torrents/']",
-              "attribute": "href"
-            }
-          ]
+          "selector": "a.torrent-search--list__name",
+          "attribute": "href"
         },
         "download": {
-          "any": [
-            {
-              "selector": "a[href*='/torrents/download/']",
-              "attribute": "href"
-            },
-            {
-              "selector": "a[href*='/download/']",
-              "attribute": "href"
-            }
-          ]
+          "selector": "a[href*=\"/torrents/download/\"]",
+          "attribute": "href"
         },
         "date_added": {
-          "any": [
+          "selector": "td.torrent-search--list__age > time",
+          "attribute": "datetime",
+          "filters": [
             {
-              "selector": "td.torrent-search--list__age > time",
-              "attribute": "datetime",
-              "filters": [
-                {
-                  "name": "timestamp"
-                },
-                {
-                  "name": "timezone",
-                  "args": [
-                    "+8"
-                  ]
-                }
-              ]
+              "name": "timestamp"
             },
             {
-              "selector": "time[datetime]",
-              "attribute": "datetime",
-              "filters": [
-                {
-                  "name": "timestamp"
-                },
-                {
-                  "name": "timezone",
-                  "args": [
-                    "+8"
-                  ]
-                }
+              "name": "timezone",
+              "args": [
+                "+8"
               ]
             }
           ]
         },
         "size": {
-          "any": [
+          "selector": "td.torrent-search--list__size",
+          "filters": [
             {
-              "selector": "td.torrent-search--list__size",
-              "filters": [
-                {
-                  "name": "byte_size"
-                }
-              ]
-            },
-            {
-              "selector": "td[class*='size']",
-              "filters": [
-                {
-                  "name": "byte_size"
-                }
-              ]
+              "name": "byte_size"
             }
           ]
         },
         "seeders": {
-          "any": [
-            {
-              "selector": "td.torrent-search--list__seeders > a"
-            },
-            {
-              "selector": "td[class*='seeders'] > a"
-            }
-          ]
+          "selector": "td.torrent-search--list__seeders > a"
         },
         "leechers": {
-          "any": [
-            {
-              "selector": "td.torrent-search--list__leechers > a"
-            },
-            {
-              "selector": "td[class*='leechers'] > a"
-            }
-          ]
+          "selector": "td.torrent-search--list__leechers > a"
         },
         "grabs": {
+          "selector": "td.torrent-search--list__completed > a"
+        },
+        "downloadvolumefactor": {
           "any": [
             {
-              "selector": "td.torrent-search--list__completed > a"
+              "selector": "i.torrent-icons__freeleech",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0,
+                    ""
+                  ]
+                }
+              ]
             },
             {
-              "selector": "td[class*='completed'] > a"
+              "selector": "i.torrent-icons__25percent",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0.75,
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "selector": "i.torrent-icons__50percent",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0.5,
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "selector": "i.torrent-icons__75percent",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0.25,
+                    1
+                  ]
+                }
+              ]
             }
           ]
         },
-        "downloadvolumefactor": {
-          "case": {
-            "i.torrent-icons__freeleech": 0,
-            "i.torrent-icons__25percent": 0.75,
-            "i.torrent-icons__50percent": 0.5,
-            "i.torrent-icons__75percent": 0.25,
-            "i[class*='freeleech']": 0,
-            "*": 1
-          }
-        },
         "uploadvolumefactor": {
-          "case": {
-            "i.torrent-icons__double-upload": 2,
-            "i[class*='double-upload']": 2,
-            "*": 1
-          }
+          "selector": "i.torrent-icons__double-upload",
+          "attribute": "class",
+          "filters": [
+            {
+              "name": "not_blank",
+              "args": [
+                2,
+                1
+              ]
+            }
+          ]
         }
+      },
+      "disabled_extends": {
+        "params": true,
+        "list": true,
+        "fields": true,
+        "field": true
       }
     },
     "messages": {

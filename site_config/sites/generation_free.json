@@ -3,6 +3,7 @@
   "name": "GFF",
   "domain": "https://generation-free.org",
   "encoding": "UTF-8",
+  "first_page_offset": 1,
   "public": false,
   "schema": "NexusPHP",
   "required": {
@@ -341,6 +342,9 @@
       "params": {
         "name": [
           "{keyword}"
+        ],
+        "page": [
+          "{page}"
         ]
       },
       "list": {
@@ -368,11 +372,11 @@
           "attribute": "href"
         },
         "download": {
-          "selector": "a[href*='/torrents/download/']",
+          "selector": "a[href*=\"/torrents/download_check/\"]",
           "attribute": "href"
         },
         "date_added": {
-          "selector": "td.torrent-search--list__age time",
+          "selector": "td.torrent-search--list__age > time",
           "attribute": "datetime",
           "filters": [
             {
@@ -387,7 +391,7 @@
           ]
         },
         "size": {
-          "selector": "td.torrent-search--list__size > span",
+          "selector": "td.torrent-search--list__size",
           "filters": [
             {
               "name": "byte_size"
@@ -395,25 +399,89 @@
           ]
         },
         "seeders": {
-          "selector": "a.torrent__seeder-count"
+          "selector": "td.torrent-search--list__seeders > a"
         },
         "leechers": {
-          "selector": "a.torrent__leecher-count"
+          "selector": "td.torrent-search--list__leechers > a"
         },
         "grabs": {
-          "selector": "a.torrent__times-completed-count"
+          "selector": "td.torrent-search--list__completed > a"
         },
         "downloadvolumefactor": {
-          "case": {
-            "i.torrent-icons__freeleech": 0,
-            "*": 1
-          }
+          "any": [
+            {
+              "selector": "i.torrent-icons__freeleech",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0,
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "selector": "i.torrent-icons__25percent",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0.75,
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "selector": "i.torrent-icons__50percent",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0.5,
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "selector": "i.torrent-icons__75percent",
+              "attribute": "class",
+              "filters": [
+                {
+                  "name": "not_blank",
+                  "args": [
+                    0.25,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
         },
         "uploadvolumefactor": {
-          "case": {
-            "*": 1
-          }
+          "selector": "i.torrent-icons__double-upload",
+          "attribute": "class",
+          "filters": [
+            {
+              "name": "not_blank",
+              "args": [
+                2,
+                1
+              ]
+            }
+          ]
         }
+      },
+      "disabled_extends": {
+        "params": true,
+        "list": true,
+        "fields": true,
+        "field": true
       }
     }
   }

@@ -61,6 +61,21 @@
     ]
   },
   "requests": {
+    "user_basic_info": {
+      "fields": {
+        "uploaded": {
+          "selector": "//span[contains(concat(' ',normalize-space(@class),' '),' nx-stat--up ')]/span[contains(concat(' ',normalize-space(@class),' '),' nx-stat-v ')]/text()",
+          "filters": [
+            {
+              "name": "strip"
+            },
+            {
+              "name": "byte_size"
+            }
+          ]
+        }
+      }
+    },
     "search": {
       "fields": {
         "labels": {

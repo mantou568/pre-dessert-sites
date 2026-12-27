@@ -56,13 +56,61 @@
   },
   "requests": {
       "user_basic_info": {
-        "path": "/attendance.php",
+        "path": "/usercp.php",
         "fields": {
           "signed_in": {
             "selector": "//h2[normalize-space(.)='签到成功' or contains(., '已签到')]",
             "filters": [
               {
                 "name": "not_blank"
+              }
+            ]
+          },
+          "uploaded": {
+            "selector": "//span[contains(concat(' ',normalize-space(@class),' '),' n8-ubar-i ')][i[normalize-space(.)='上传']]/b",
+            "filters": [
+              {
+                "name": "strip"
+              },
+              {
+                "name": "byte_size"
+              }
+            ]
+          },
+          "downloaded": {
+            "selector": "//span[contains(concat(' ',normalize-space(@class),' '),' n8-ubar-i ')][i[normalize-space(.)='下载']]/b",
+            "filters": [
+              {
+                "name": "strip"
+              },
+              {
+                "name": "byte_size"
+              }
+            ]
+          },
+          "bonus": {
+            "any": [
+              {
+                "selector": "//td[normalize-space(text())='魔力值']/following-sibling::td[1]/text()[1]",
+                "filters": [
+                  {
+                    "name": "re_search",
+                    "args": [
+                      "([0-9][0-9,]*(?:\\.[0-9]+)?)",
+                      1
+                    ]
+                  },
+                  {
+                    "name": "replace",
+                    "args": [
+                      ",",
+                      ""
+                    ]
+                  },
+                  {
+                    "name": "strip"
+                  }
+                ]
               }
             ]
           }

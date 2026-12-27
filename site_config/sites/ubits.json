@@ -122,27 +122,41 @@
       },
       "disabled_extends": {
         "headers": true,
-        "list": true
+        "list": true,
+        "fields": true
       },
       "fields": {
         "count": {
-          "selector": "//div[contains(., '条记录') and contains(., '总大小')]",
+          "selector": "//b[following-sibling::text()[contains(., '条记录')]]/text()",
           "filters": [
             {
-              "name": "re_search",
-              "args": ["(\\d+)", 1]
+              "name": "replace",
+              "args": [
+                ",",
+                ""
+              ]
+            },
+            {
+              "name": "strip"
             }
           ]
         },
         "size": {
-          "selector": "//div[contains(., '条记录') and contains(., '总大小')]",
+          "selector": "//b[following-sibling::text()[contains(., '条记录')]]/following-sibling::text()[contains(., '条记录')][1]",
           "filters": [
             {
-              "name": "re_search",
-              "args": ["总大小：(.*)", 1]
+              "name": "replace",
+              "args": [
+                " ",
+                " "
+              ]
             },
             {
-              "name": "strip"
+              "name": "re_search",
+              "args": [
+                "总大小[:：]\\s*([0-9]+(?:\\.[0-9]+)?\\s*(?:[KMGTPE]i?B|B))",
+                1
+              ]
             },
             {
               "name": "byte_size"

@@ -264,17 +264,29 @@
       "path": "/user.php?id={userId}",
       "fields": {
         "count": {
-          "selector": "//div[contains(text(),'Community')]/following-sibling::ul/li[6]/text()[1]",
+          "selector": "//li[starts-with(normalize-space(.), 'Seeding:')]/text()[1]",
           "filters": [
             {
               "name": "re_search",
               "args": [
-                "(\\d+)",
+                "Seeding:\\s*([\\d,]+)",
                 1
+              ]
+            },
+            {
+              "name": "replace",
+              "args": [
+                ",",
+                ""
               ]
             }
           ]
         }
+      },
+      "disabled_extends": {
+        "headers": true,
+        "list": true,
+        "fields": true
       }
     },
     "messages": {

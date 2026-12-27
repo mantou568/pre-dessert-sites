@@ -7,11 +7,11 @@
   "schema": "NexusPHP",
   "required": {
     "cookie": true,
-    "sign_in": true
+    "sign_in": false
   },
   "meta": {
     "has_free": true,
-    "has_2x_free": true,
+    "has_2x_free": false,
     "has_cover": true,
     "shoutbox": true
   },
@@ -370,9 +370,14 @@
       "parser": "XPath",
       "method": "GET",
       "path": "/t",
+      "disabled_extends": {
+        "fields": true,
+        "list": true,
+        "params": true
+      },
       "fields": {
         "is_login": {
-          "selector": "//form[contains(@action, 'lout.php')] | //a[contains(@class, 'uname') and contains(@href, '/u/')]",
+          "selector": "//a[contains(concat(' ',normalize-space(@class),' '),' uname ') and starts-with(@href,'/u/')]/text()[normalize-space()]",
           "filters": [
             {
               "name": "not_blank"
@@ -380,7 +385,7 @@
           ]
         },
         "id": {
-          "selector": "//a[contains(@class, 'uname') and contains(@href, '/u/')]/@href",
+          "selector": "//a[contains(concat(' ',normalize-space(@class),' '),' uname ') and starts-with(@href,'/u/')]/@href",
           "filters": [
             {
               "name": "re_search",
@@ -392,10 +397,15 @@
           ]
         },
         "name": {
-          "selector": "//a[contains(@class, 'uname') and contains(@href, '/u/')]/text()"
+          "selector": "//a[contains(concat(' ',normalize-space(@class),' '),' uname ') and starts-with(@href,'/u/')]/text()[normalize-space()]",
+          "filters": [
+            {
+              "name": "strip"
+            }
+          ]
         },
         "uploaded": {
-          "selector": "//div[normalize-space()='Uploaded']/following-sibling::text()[normalize-space()][1]",
+          "selector": "//div[normalize-space()='Uploaded']/following-sibling::b[1]",
           "filters": [
             {
               "name": "byte_size"
@@ -403,7 +413,7 @@
           ]
         },
         "downloaded": {
-          "selector": "//div[normalize-space()='Downloaded']/following-sibling::text()[normalize-space()][1]",
+          "selector": "//div[normalize-space()='Downloaded']/following-sibling::b[1]",
           "filters": [
             {
               "name": "byte_size"
@@ -411,7 +421,7 @@
           ]
         },
         "ratio": {
-          "selector": "//span[contains(@class, 'c_ratio')]/text()[normalize-space()]",
+          "selector": "//span[contains(@class,'c_ratio')]/b",
           "filters": [
             {
               "name": "strip"
@@ -419,8 +429,15 @@
           ]
         },
         "bonus": {
-          "selector": "//a[contains(@href, 'mybonus.php')]/text()[normalize-space()]",
+          "selector": "//a[contains(@href,'mybonus.php')]/b[1]",
           "filters": [
+            {
+              "name": "replace",
+              "args": [
+                ",",
+                ""
+              ]
+            },
             {
               "name": "strip"
             }
@@ -432,49 +449,39 @@
       "parser": "XPath",
       "method": "GET",
       "path": "/user.php?u={userId}",
+      "disabled_extends": {
+        "fields": true,
+        "list": true,
+        "params": true
+      },
       "fields": {
         "level": {
-          "selector": "//span[contains(@class, 'up-class-badge')]",
+          "selector": "//span[contains(@class,'upf-class')]",
           "filters": [
-            {
-              "name": "re_search",
-              "args": [
-                "(Power User|User|VIP|Uploader|Moderator|Administrator|Sysop)",
-                1
-              ]
-            },
             {
               "name": "strip"
             }
           ]
         },
         "join_at": {
-          "selector": "//span[contains(text(), 'Join Date')]/../span[contains(@class, 'up-field-value')]",
+          "selector": "//p[contains(@class,'upf-meta')]/span[1]/time/@datetime",
           "filters": [
             {
-              "name": "re_search",
+              "name": "timestamp",
               "args": [
-                "(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})",
-                1
+                "2006-01-02T15:04:05Z07:00"
               ]
-            },
-            {
-              "name": "timestamp"
             }
           ]
         },
         "last_accessed": {
-          "selector": "//span[contains(text(), 'Last Seen')]/../span[contains(@class, 'up-field-value')]",
+          "selector": "//p[contains(@class,'upf-meta')]/span[2]/time/@datetime",
           "filters": [
             {
-              "name": "re_search",
+              "name": "timestamp",
               "args": [
-                "(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})",
-                1
+                "2006-01-02T15:04:05Z07:00"
               ]
-            },
-            {
-              "name": "timestamp"
             }
           ]
         }
@@ -487,11 +494,15 @@
       "params": {
         "q": [
           "{keyword}"
+        ],
+        "p": [
+          "{page}"
         ]
       },
       "disabled_extends": {
         "list": true,
-        "fields": true
+        "fields": true,
+        "params": true
       },
       "list": {
         "selector": "table#torrents tr:has(a[href^='/download.php/'])"
@@ -512,23 +523,100 @@
         },
         "category": {
           "selector": "td:nth-child(1)",
-          "attribute": "class",
           "filters": [
             {
-              "name": "re_search",
-              "args": [
-                "p(\\d+)",
-                1
-              ]
+              "name": "case",
+              "args": {
+                "Movies": "72",
+                "Movie/3D": "87",
+                "Movie/480p": "77",
+                "Movie/4K": "101",
+                "Movie/BD-R": "89",
+                "Movie/BD-Rip": "90",
+                "Movie/Cam": "96",
+                "Movie/DVD-R": "6",
+                "Movie/HD/Bluray": "48",
+                "Movie/Kids": "54",
+                "Movie/MP4": "62",
+                "Movie/Non-English": "38",
+                "Movie/Packs": "68",
+                "Movie/Web-DL": "20",
+                "Movie/x265": "100",
+                "Movie/Xvid": "7",
+                "TV": "73",
+                "Documentaries": "26",
+                "Sports": "55",
+                "TV/480p": "78",
+                "TV/BD": "23",
+                "TV/DVD-R": "24",
+                "TV/DVD-Rip": "25",
+                "TV/Mobile": "66",
+                "TV/Non-English": "82",
+                "TV/Packs": "65",
+                "TV/Packs/Non-English": "83",
+                "TV/SD/x264": "79",
+                "TV/Web-DL": "22",
+                "TV/x264": "5",
+                "TV/x265": "99",
+                "TV/Xvid": "4",
+                "Anime": "60",
+                "Games": "74",
+                "Games/Mixed": "2",
+                "Games/Nintendo": "47",
+                "Games/PC-ISO": "43",
+                "Games/PC-Rip": "45",
+                "Games/Playstation": "71",
+                "Games/Wii": "50",
+                "Games/Xbox": "44",
+                "Music": "75",
+                "Music/Audio": "3",
+                "Music/Flac": "80",
+                "Music/Packs": "93",
+                "Music/Video": "37",
+                "Podcast": "21",
+                "AudioBook": "64",
+                "Books": "35",
+                "Books/Non-English": "102",
+                "Comics": "94",
+                "Educational": "95",
+                "Magazines / Newspapers": "92",
+                "Appz": "1",
+                "Appz/Non-English": "86",
+                "Fonts": "98",
+                "Mac": "69",
+                "Mobile": "58",
+                "Pics/Wallpapers": "36",
+                "XXX": "88",
+                "XXX/Magazines": "85",
+                "XXX/Movie": "8",
+                "XXX/Movie/0Day": "81",
+                "XXX/Packs": "91",
+                "XXX/Pics/Wallpapers": "84",
+                "Miscellaneous": "76",
+                "*": "0"
+              }
             }
           ]
         },
         "title": {
-          "selector": "td:nth-child(2) a[href^='/t/']"
+          "selector": "td:nth-child(2) a.hv"
         },
         "details": {
-          "selector": "td:nth-child(2) a[href^='/t/']",
-          "attribute": "href"
+          "selector": "td:nth-child(2) a.hv",
+          "attribute": "href",
+          "filters": [
+            {
+              "name": "re_search",
+              "args": [
+                "/t/(\\d+)",
+                1
+              ]
+            },
+            {
+              "name": "append_left",
+              "args": "/details.php?id="
+            }
+          ]
         },
         "download": {
           "selector": "a[href^='/download.php/']",
@@ -555,10 +643,30 @@
           "selector": "td:nth-child(2) div.sub"
         },
         "labels": {
-          "selector": "td:nth-child(2) span.tag",
+          "selector": "td:nth-child(2) span.tag:not(.free)",
           "array": true
         },
         "hr_days": {
+          "filters": [
+            {
+              "name": "constant",
+              "args": "1"
+            }
+          ]
+        },
+        "downloadvolumefactor": {
+          "selector": "span.free",
+          "filters": [
+            {
+              "name": "not_blank",
+              "args": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "uploadvolumefactor": {
           "filters": [
             {
               "name": "constant",
@@ -571,9 +679,10 @@
     "details": {
       "parser": "XPath",
       "method": "GET",
-      "path": "/t/{id}",
+      "path": "/details.php",
       "disabled_extends": {
-        "fields": true
+        "fields": true,
+        "params": true
       },
       "fields": {
         "cover": {
@@ -616,46 +725,174 @@
           "selector": "//span[contains(@class, 'elapsedDate') and @title][1]/@title",
           "filters": [
             {
-              "name": "timestamp"
+              "name": "timestamp",
+              "args": [
+                "Monday, January 2, 2006 at 3:04pm"
+              ]
             }
           ]
+        },
+        "free": {
+          "selector": "//span[contains(@class,'tz-free')]",
+          "filters": [
+            {
+              "name": "not_blank"
+            }
+          ]
+        },
+        "enclosure": {
+          "selector": "//a[starts-with(@href,'/download.php/')][1]/@href"
         }
+      },
+      "params": {
+        "id": [
+          "{id}"
+        ]
       }
     },
     "seeding_statistics": {
       "parser": "XPath",
       "method": "GET",
-      "path": "/user.php?u={userId}",
+      "path": "/peers?u={userId}",
       "disabled_extends": {
-        "headers": true,
-        "list": true
+        "fields": true,
+        "list": true,
+        "params": true
       },
       "fields": {
-        "count": {
-          "selector": "//span[contains(text(), 'Seeding')]/../span[contains(@class, 'up-field-value')]",
+        "size": {
+          "selector": "./td[@data-label='Torrent']/span[contains(@class,'pr-sub')]",
+          "filters": [
+            {
+              "name": "byte_size"
+            }
+          ]
+        }
+      },
+      "list": {
+        "selector": "//table[contains(@class,'pr-table')]//tr[td[@data-label='Status']/span[normalize-space()='Seeding']]"
+      }
+    },
+    "messages": {
+      "parser": "XPath",
+      "method": "GET",
+      "path": "/inbox",
+      "disabled_extends": {
+        "fields": true,
+        "list": true,
+        "params": true
+      },
+      "fields": {
+        "id": {
+          "selector": "./@id",
           "filters": [
             {
               "name": "re_search",
               "args": [
-                "(\\d+)",
+                "c(\\d+)",
                 1
               ]
             }
           ]
         },
-        "size": {
-          "selector": "//body",
+        "title": {
+          "selector": "./div[contains(@class,\"sub\")]/span[1]",
+          "filters": [
+            {
+              "name": "strip"
+            }
+          ]
+        },
+        "date": {
+          "selector": ".//span[contains(@class,\"elapsedDate\")]/@title"
+        },
+        "link": {
           "filters": [
             {
               "name": "constant",
-              "args": "0"
+              "args": "/inbox"
+            }
+          ],
+          "selector": "."
+        },
+        "content": {
+          "selector": "./div[contains(@class,\"sub\")]/span[1]",
+          "filters": [
+            {
+              "name": "strip"
             }
           ]
         }
+      },
+      "list": {
+        "selector": "//*[@id='msgs']//li[contains(@class,'cRow')]"
       }
+    },
+    "get_rss": {
+      "parser": "XPath",
+      "method": "POST",
+      "path": "/getrss.php",
+      "disabled_extends": {
+        "params": true,
+        "form_data": true,
+        "fields": true
+      },
+      "form_data": {
+        "feed": [
+          "direct"
+        ],
+        "cat[]": [
+          "87",
+          "77",
+          "101",
+          "89",
+          "90",
+          "96",
+          "6",
+          "48",
+          "54",
+          "62",
+          "38",
+          "68",
+          "20",
+          "100",
+          "7",
+          "26",
+          "55",
+          "78",
+          "23",
+          "24",
+          "25",
+          "66",
+          "82",
+          "65",
+          "83",
+          "79",
+          "22",
+          "5",
+          "99",
+          "4",
+          "60"
+        ]
+      },
+      "fields": {
+        "content": {
+          "selector": "//input[@id='rss-url-0']/@value"
+        }
+      },
+      "tags": [
+        "rss"
+      ]
+    },
+    "sign_in": {
+      "disabled": true
+    },
+    "message_detail": {
+      "disabled": true
     }
   },
   "my_hr": {
     "path": "/myhr.php?status=1"
-  }
+  },
+  "first_page_offset": 1
 }

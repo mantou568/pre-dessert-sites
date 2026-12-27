@@ -114,6 +114,38 @@
           ]
         }
       }
+    },
+    "sign_in": {
+      "parser": "XPath",
+      "method": "GET",
+      "path": "/attendance.php",
+      "disabled_extends": {
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "signed_in": {
+          "any": [
+            {
+              "selector": "//h2[normalize-space(.)='签到成功' or contains(.,'已签到') or contains(.,'已经签到')]",
+              "filters": [
+                {
+                  "name": "not_blank"
+                }
+              ]
+            },
+            {
+              "selector": "//span[contains(.,'今日签到排名')]",
+              "filters": [
+                {
+                  "name": "regex",
+                  "args": "今日签到排名[:：]\\s*[0-9]+\\s*/"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "my_hr": {

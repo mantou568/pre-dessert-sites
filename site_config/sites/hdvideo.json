@@ -47,6 +47,36 @@
     ]
   },
   "requests": {
+    "user_basic_info": {
+      "fields": {
+        "bonus": {
+          "any": [
+            {
+              "selector": "//a[contains(concat(' ',normalize-space(@class),' '),' top-account-stat-bonus ') and contains(@href,'mybonus.php')]/b/text()",
+              "filters": [
+                {
+                  "name": "re_search",
+                  "args": [
+                    "([0-9][0-9,]*(?:\\.[0-9]+)?)",
+                    1
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    ",",
+                    ""
+                  ]
+                },
+                {
+                  "name": "strip"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "search": {
       "fields": {
         "size": {

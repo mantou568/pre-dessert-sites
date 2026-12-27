@@ -64,6 +64,9 @@
             }
           ]
         }
+      },
+      "list": {
+        "selector": "table.torrents tr:has(table.torrentname):haschild(td.rowfollow:nth-child(8))"
       }
     },
     "seeding_statistics": {

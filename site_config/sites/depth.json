@@ -222,7 +222,7 @@
       "path": "",
       "fields": {
         "uploaded": {
-          "selector": "//*[contains(concat(' ',normalize-space(@class),' '),' color_uploaded ')]/following-sibling::*[1]/text() | //*[contains(concat(' ',normalize-space(@class),' '),' color_uploaded ')]/following-sibling::text()[1] | //span[contains(concat(' ',normalize-space(@class),' '),' color_uploaded ')]/following-sibling::span[1]/text()",
+          "selector": "//span[contains(concat(' ',normalize-space(@class),' '),' color_uploaded ')]/following-sibling::span[contains(concat(' ',normalize-space(@class),' '),' info-stat-value ')][1]",
           "filters": [
             {
               "name": "strip"
@@ -233,7 +233,7 @@
           ]
         },
         "downloaded": {
-          "selector": "//*[contains(concat(' ',normalize-space(@class),' '),' color_downloaded ')]/following-sibling::*[1]/text() | //*[contains(concat(' ',normalize-space(@class),' '),' color_downloaded ')]/following-sibling::text()[1] | //span[contains(concat(' ',normalize-space(@class),' '),' color_downloaded ')]/following-sibling::span[1]/text()",
+          "selector": "//span[contains(concat(' ',normalize-space(@class),' '),' color_downloaded ')]/following-sibling::span[contains(concat(' ',normalize-space(@class),' '),' info-stat-value ')][1]",
           "filters": [
             {
               "name": "strip"

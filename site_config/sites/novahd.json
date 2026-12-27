@@ -62,7 +62,35 @@
   },
   "requests": {
     "user_basic_info": {
-      "path": "/usercp.php"
+      "path": "/usercp.php",
+      "fields": {
+        "bonus": {
+          "any": [
+            {
+              "selector": "//div[contains(concat(' ',normalize-space(@class),' '),' nova-userbar-links ')]/a[contains(@href,'mybonus.php')]/span/text()",
+              "filters": [
+                {
+                  "name": "re_search",
+                  "args": [
+                    "([0-9][0-9,]*(?:\\.[0-9]+)?)",
+                    1
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    ",",
+                    ""
+                  ]
+                },
+                {
+                  "name": "strip"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "search": {
       "fields": {

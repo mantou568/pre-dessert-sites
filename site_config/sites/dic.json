@@ -3,6 +3,7 @@
   "name": "海豚",
   "domain": "https://dicmusic.com",
   "additional_domain": ["https://tracker.52dic.vip"],
+  "first_page_offset": 1,
   "public": false,
   "reuse_schema": "NexusPHP",
   "required": {
@@ -41,9 +42,9 @@
     "search": {
       "parser": "CssSelector",
       "method": "GET",
-      "path": "/torrents.php?page={page}",
+      "path": "/torrents.php",
       "params": {
-        "keyword": [
+        "searchstr": [
           "{keyword}"
         ],
         "searchsubmit": [
@@ -51,64 +52,101 @@
         ],
         "action": [
           "basic"
+        ],
+        "group_results": [
+          "0"
+        ],
+        "page": [
+          "{page}"
         ]
       },
       "list": {
-        "selector": "#torrent_table .TableTorrent-rowTitle"
+        "selector": "#torrent_table tr.torrent:has(a[href*=\"torrentid=\"])"
       },
       "fields": {
         "id": {
-          "selector": "a[href*='torrents.php?id=']",
+          "selector": ".group_info a[href*=\"torrents.php?id=\"][href*=\"torrentid=\"]",
           "attribute": "href",
           "filters": [
-            { "name": "re_search", "args": [ "id=(\\d+)", 1 ] }
+            {
+              "name": "re_search",
+              "args": [
+                "torrentid=(\\d+)",
+                1
+              ]
+            }
           ]
         },
         "title": {
-          "selector": "a[href*='torrents.php?id=']",
-          "attribute": "data-tooltip"
+          "selector": ".group_info a[href*=\"torrents.php?id=\"][href*=\"torrentid=\"]"
         },
         "details": {
-          "selector": "a[href*='torrents.php?id=']",
+          "selector": ".group_info a[href*=\"torrents.php?id=\"][href*=\"torrentid=\"]",
           "attribute": "href"
         },
         "download": {
-          "selector": "a[href*='torrents.php?action=download']:first",
+          "selector": ".group_info a[href*=\"torrents.php?action=download\"]:not([onclick])",
           "attribute": "href"
         },
+        "description": {
+          "selector": ".torrent_info"
+        },
         "size": {
-          "selector": ".TableTorrent-cellStatSize",
+          "selector": ".td_size",
           "filters": [
-            { "name": "byte_size" }
+            {
+              "name": "byte_size"
+            }
           ]
         },
         "grabs": {
-          "selector": ".TableTorrent-cellStatSnatches"
+          "selector": ".td_snatched"
         },
         "seeders": {
-          "selector": ".TableTorrent-cellStatSeeders"
+          "selector": ".td_seeders"
         },
         "leechers": {
-          "selector": ".TableTorrent-cellStatLeechers"
+          "selector": ".td_leechers"
         },
         "date_added": {
-          "selector": ".TableTorrent-cellStatTime span[data-tooltip]",
-          "attribute": "data-tooltip",
+          "selector": ".td_time span[title]",
+          "attribute": "title",
           "filters": [
-            { "name": "timestamp" }
+            {
+              "name": "timestamp",
+              "args": [
+                "Jan 02 2006, 15:04"
+              ]
+            }
           ]
         },
         "downloadvolumefactor": {
-          "selector": ".TorrentTitle-item.tl_free",
+          "selector": ".torrent_info .tl_free",
+          "attribute": "class",
           "filters": [
-            { "name": "not_blank", "args": [ 0, 1 ] }
+            {
+              "name": "not_blank",
+              "args": [
+                0,
+                1
+              ]
+            }
           ]
         },
         "uploadvolumefactor": {
           "filters": [
-            { "name": "constant", "args": "1" }
+            {
+              "name": "constant",
+              "args": "1"
+            }
           ]
         }
+      },
+      "disabled_extends": {
+        "params": true,
+        "list": true,
+        "fields": true,
+        "field": true
       }
     },
     "user_basic_info": {

@@ -73,27 +73,41 @@
       },
       "disabled_extends": {
         "headers": true,
-        "list": true
+        "list": true,
+        "fields": true
       },
       "fields": {
         "count": {
-          "selector": "//body",
+          "selector": "//b[following-sibling::text()[contains(., '条记录')]]/text()",
           "filters": [
             {
-              "name": "re_search",
-              "args": ["<b>(\\d+)</b>\\s*条记录", 1]
+              "name": "replace",
+              "args": [
+                ",",
+                ""
+              ]
+            },
+            {
+              "name": "strip"
             }
           ]
         },
         "size": {
-          "selector": "//body",
+          "selector": "//b[following-sibling::text()[contains(., '条记录')]]/following-sibling::text()[contains(., '条记录')][1]",
           "filters": [
             {
-              "name": "re_search",
-              "args": ["条记录(?:\\s|&nbsp;| )*-(?:\\s|&nbsp;| )*([0-9.]+(?:\\s|&nbsp;| )*(?:[KMGTPE]i?B|[KMGTPE]B))", 1]
+              "name": "replace",
+              "args": [
+                " ",
+                " "
+              ]
             },
             {
-              "name": "strip"
+              "name": "re_search",
+              "args": [
+                "条记录\\s*-\\s*([0-9]+(?:\\.[0-9]+)?\\s*(?:[KMGTPE]i?B|B))",
+                1
+              ]
             },
             {
               "name": "byte_size"

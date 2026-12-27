@@ -55,6 +55,36 @@
     ]
   },
   "requests": {
+    "user_basic_info": {
+      "fields": {
+        "bonus": {
+          "any": [
+            {
+              "selector": "//span[@class='medium']/a[contains(@href,'mybonus.php')]/following-sibling::text()[1]",
+              "filters": [
+                {
+                  "name": "re_search",
+                  "args": [
+                    "[:：]\\s*([0-9][0-9,]*(?:\\.[0-9]+)?)",
+                    1
+                  ]
+                },
+                {
+                  "name": "replace",
+                  "args": [
+                    ",",
+                    ""
+                  ]
+                },
+                {
+                  "name": "strip"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "search": {
       "fields": {
         "labels": {

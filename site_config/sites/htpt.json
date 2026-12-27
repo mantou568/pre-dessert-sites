@@ -75,6 +75,32 @@
               "args": "1"
             }
           ]
+        },
+        "date_added": {
+          "selector": "td.rowfollow[width=\"100%\"] + td + td > span[title]",
+          "attribute": "title",
+          "filters": [
+            {
+              "name": "timestamp"
+            }
+          ]
+        },
+        "size": {
+          "selector": "td.rowfollow[width=\"100%\"] + td + td + td",
+          "filters": [
+            {
+              "name": "byte_size"
+            }
+          ]
+        },
+        "seeders": {
+          "selector": "td.rowfollow[width=\"100%\"] + td + td + td + td"
+        },
+        "leechers": {
+          "selector": "td.rowfollow[width=\"100%\"] + td + td + td + td + td"
+        },
+        "grabs": {
+          "selector": "td.rowfollow[width=\"100%\"] + td + td + td + td + td + td"
         }
       }
     },
