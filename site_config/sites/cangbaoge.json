@@ -456,7 +456,33 @@
       "disabled": true
     },
     "get_rss": {
-      "disabled": true
+      "parser": "JsonPath",
+      "method": "GET",
+      "path": "/api/me/rss",
+      "use_api": true,
+      "required_headers": [
+        "X-API-Key"
+      ],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "disabled_extends": {
+        "path": true,
+        "headers": true,
+        "required_headers": true,
+        "params": true,
+        "form_data": true,
+        "body": true,
+        "success_status_codes": true,
+        "list": true,
+        "fields": true,
+        "field": true
+      },
+      "fields": {
+        "content": {
+          "selector": "data.links.0.url"
+        }
+      }
     },
     "get_subtitle_url": {
       "disabled": true

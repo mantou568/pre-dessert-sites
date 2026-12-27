@@ -2,7 +2,9 @@
   "id": "0ff",
   "name": "自由农场",
   "domain": "https://pt.0ff.cc",
-  "additional_domain": ["https://farmm.cc"],
+  "additional_domain": [
+    "https://farmm.cc"
+  ],
   "public": false,
   "schema": "NexusPHP",
   "required": {
@@ -94,7 +96,10 @@
           "filters": [
             {
               "name": "re_search",
-              "args": ["(\\d+)", 1]
+              "args": [
+                "(\\d+)",
+                1
+              ]
             }
           ]
         },
@@ -103,7 +108,10 @@
           "filters": [
             {
               "name": "re_search",
-              "args": ["总大小：(.*)", 1]
+              "args": [
+                "总大小：(.*)",
+                1
+              ]
             },
             {
               "name": "strip"
@@ -142,6 +150,105 @@
                   "args": "今日签到排名[:：]\\s*[0-9]+\\s*/"
                 }
               ]
+            }
+          ]
+        }
+      }
+    },
+    "user_basic_info": {
+      "path": "/usercp.php",
+      "params": {
+        "np_theme": [
+          "off"
+        ]
+      },
+      "parser": "XPath",
+      "disabled_extends": {
+        "fields": true
+      },
+      "fields": {
+        "is_login": {
+          "selector": "//table[@id=\"info_block\"]//a[@href=\"logout.php\"]",
+          "filters": [
+            {
+              "name": "not_blank"
+            }
+          ]
+        },
+        "id": {
+          "selector": "//table[@id=\"info_block\"]//a[contains(@href,\"userdetails.php?id=\")][1]/@href",
+          "filters": [
+            {
+              "name": "re_search",
+              "args": [
+                "id=(\\d+)",
+                1
+              ]
+            }
+          ]
+        },
+        "name": {
+          "selector": "//table[@id=\"info_block\"]//a[contains(@href,\"userdetails.php?id=\")][1]",
+          "filters": [
+            {
+              "name": "strip"
+            }
+          ]
+        },
+        "signed_in": {
+          "selector": "//table[@id=\"info_block\"]//a[contains(@href,\"attendance.php\") and contains(.,\"签到已得\")]",
+          "filters": [
+            {
+              "name": "not_blank"
+            }
+          ]
+        },
+        "bonus": {
+          "selector": "//table[@id=\"info_block\"]//a[contains(@href,\"mybonus.php\")]/following-sibling::text()[1]",
+          "filters": [
+            {
+              "name": "re_search",
+              "args": [
+                "([0-9][0-9,]*(?:\\.[0-9]+)?)",
+                1
+              ]
+            },
+            {
+              "name": "replace",
+              "args": [
+                ",",
+                ""
+              ]
+            }
+          ]
+        },
+        "uploaded": {
+          "selector": "//table[@id=\"info_block\"]//font[contains(@class,\"color_uploaded\")]/following-sibling::text()[1]",
+          "filters": [
+            {
+              "name": "strip"
+            },
+            {
+              "name": "byte_size"
+            }
+          ]
+        },
+        "downloaded": {
+          "selector": "//table[@id=\"info_block\"]//font[contains(@class,\"color_downloaded\")]/following-sibling::text()[1]",
+          "filters": [
+            {
+              "name": "strip"
+            },
+            {
+              "name": "byte_size"
+            }
+          ]
+        },
+        "ratio": {
+          "selector": "//table[@id=\"info_block\"]//font[contains(@class,\"color_ratio\")]/following-sibling::text()[1]",
+          "filters": [
+            {
+              "name": "strip"
             }
           ]
         }

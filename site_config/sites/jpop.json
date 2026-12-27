@@ -261,32 +261,42 @@
     "seeding_statistics": {
       "parser": "XPath",
       "method": "GET",
-      "path": "/user.php?id={userId}",
-      "fields": {
-        "count": {
-          "selector": "//li[starts-with(normalize-space(.), 'Seeding:')]/text()[1]",
-          "filters": [
-            {
-              "name": "re_search",
-              "args": [
-                "Seeding:\\s*([\\d,]+)",
-                1
-              ]
-            },
-            {
-              "name": "replace",
-              "args": [
-                ",",
-                ""
-              ]
-            }
-          ]
-        }
+      "path": "/torrents.php",
+      "params": {
+        "type": [
+          "seeding"
+        ],
+        "userid": [
+          "{userId}"
+        ],
+        "disablegrouping": [
+          "1"
+        ],
+        "page": [
+          "{page}"
+        ]
       },
       "disabled_extends": {
         "headers": true,
+        "params": true,
         "list": true,
         "fields": true
+      },
+      "list": {
+        "selector": "//table[contains(concat(\" \",normalize-space(@class),\" \"),\" torrent_table \")]//tr[contains(concat(\" \",normalize-space(@class),\" \"),\" torrent \")][td[6]]",
+        "next_page": {
+          "selector": "//div[contains(@class,\"linkbox\")]//a[contains(translate(normalize-space(.),\"NEXT\",\"next\"),\"next\")][1]/@href"
+        }
+      },
+      "fields": {
+        "size": {
+          "selector": "./td[6]",
+          "filters": [
+            {
+              "name": "byte_size"
+            }
+          ]
+        }
       }
     },
     "messages": {

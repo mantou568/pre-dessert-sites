@@ -55,80 +55,118 @@
     ]
   },
   "requests": {
-      "user_basic_info": {
-        "path": "/usercp.php",
-        "fields": {
-          "signed_in": {
-            "selector": "//h2[normalize-space(.)='签到成功' or contains(., '已签到')]",
-            "filters": [
-              {
-                "name": "not_blank"
-              }
-            ]
-          },
-          "uploaded": {
-            "selector": "//span[contains(concat(' ',normalize-space(@class),' '),' n8-ubar-i ')][i[normalize-space(.)='上传']]/b",
-            "filters": [
-              {
-                "name": "strip"
-              },
-              {
-                "name": "byte_size"
-              }
-            ]
-          },
-          "downloaded": {
-            "selector": "//span[contains(concat(' ',normalize-space(@class),' '),' n8-ubar-i ')][i[normalize-space(.)='下载']]/b",
-            "filters": [
-              {
-                "name": "strip"
-              },
-              {
-                "name": "byte_size"
-              }
-            ]
-          },
-          "bonus": {
-            "any": [
-              {
-                "selector": "//td[normalize-space(text())='魔力值']/following-sibling::td[1]/text()[1]",
-                "filters": [
-                  {
-                    "name": "re_search",
-                    "args": [
-                      "([0-9][0-9,]*(?:\\.[0-9]+)?)",
-                      1
-                    ]
-                  },
-                  {
-                    "name": "replace",
-                    "args": [
-                      ",",
-                      ""
-                    ]
-                  },
-                  {
-                    "name": "strip"
-                  }
-                ]
-              }
-            ]
-          }
-        }
+    "user_basic_info": {
+      "path": "/usercp.php",
+      "params": {
+        "np_theme": [
+          "off"
+        ]
       },
-      "sign_in": {
-        "parser": "XPath",
-        "fields": {
-          "signed_in": {
-            "selector": "//h2[normalize-space(.)='签到成功' or contains(., '已签到')]",
-            "filters": [
-              {
-                "name": "not_blank"
-              }
-            ]
-          }
-        }
+      "parser": "XPath",
+      "disabled_extends": {
+        "fields": true
       },
+      "fields": {
+        "is_login": {
+          "selector": "//table[@id=\"info_block\"]//a[@href=\"logout.php\"]",
+          "filters": [
+            {
+              "name": "not_blank"
+            }
+          ]
+        },
+        "id": {
+          "selector": "//table[@id=\"info_block\"]//a[contains(@href,\"userdetails.php?id=\")][1]/@href",
+          "filters": [
+            {
+              "name": "re_search",
+              "args": [
+                "id=(\\d+)",
+                1
+              ]
+            }
+          ]
+        },
+        "name": {
+          "selector": "//table[@id=\"info_block\"]//a[contains(@href,\"userdetails.php?id=\")][1]",
+          "filters": [
+            {
+              "name": "strip"
+            }
+          ]
+        },
+        "signed_in": {
+          "selector": "//table[@id=\"info_block\"]//a[contains(@href,\"attendance.php\") and contains(.,\"签到已得\")]",
+          "filters": [
+            {
+              "name": "not_blank"
+            }
+          ]
+        },
+        "bonus": {
+          "selector": "//table[@id=\"info_block\"]//a[contains(@href,\"mybonus.php\")]/following-sibling::text()[1]",
+          "filters": [
+            {
+              "name": "re_search",
+              "args": [
+                "([0-9][0-9,]*(?:\\.[0-9]+)?)",
+                1
+              ]
+            },
+            {
+              "name": "replace",
+              "args": [
+                ",",
+                ""
+              ]
+            }
+          ]
+        },
+        "uploaded": {
+          "selector": "//table[@id=\"info_block\"]//font[contains(@class,\"color_uploaded\")]/following-sibling::text()[1]",
+          "filters": [
+            {
+              "name": "strip"
+            },
+            {
+              "name": "byte_size"
+            }
+          ]
+        },
+        "downloaded": {
+          "selector": "//table[@id=\"info_block\"]//font[contains(@class,\"color_downloaded\")]/following-sibling::text()[1]",
+          "filters": [
+            {
+              "name": "strip"
+            },
+            {
+              "name": "byte_size"
+            }
+          ]
+        },
+        "ratio": {
+          "selector": "//table[@id=\"info_block\"]//font[contains(@class,\"color_ratio\")]/following-sibling::text()[1]",
+          "filters": [
+            {
+              "name": "strip"
+            }
+          ]
+        }
+      }
+    },
+    "sign_in": {
+      "parser": "XPath",
+      "fields": {
+        "signed_in": {
+          "selector": "//h2[normalize-space(.)='签到成功' or contains(., '已签到')]",
+          "filters": [
+            {
+              "name": "not_blank"
+            }
+          ]
+        }
+      }
+    },
     "search": {
       "fields": {
         "hr_days": {
